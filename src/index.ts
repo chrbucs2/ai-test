@@ -28,7 +28,7 @@ function readText(file: string) {
 }
 
 async function updateIndex() {
-    // generate embeddings
+    // generate embeddings 
     const embeddings = new TextEmbeddingGeckoModel(endpointUSCentral, project, hostedZone, publisher)
     const sentences = readText(__dirname + /../ + 'woelfe.txt');
     const vectors = await embeddings.generateEmbeddings(sentences);
