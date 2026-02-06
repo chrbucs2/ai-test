@@ -40,7 +40,7 @@ async function updateIndex() {
     await cloudStorage.createGoogleCloudStorageBucket(bucketName, storageClass);
     await cloudStorage.uploadFilesToBucket(bucketName, [embeddingsFile]);
 
-    // create Vector Search Index on Cloud Storage Bucket
+    // create Vector Search Index on Cloud Storage Bucket 
     const vectorSearch = new VectorSearch(endpointUSCentral, project, hostedZone);
     const index = await vectorSearch.createVectorSearchIndex(indexName, bucketName, embeddings.dimension);
     const indexEndpoint = await vectorSearch.createVectorSearchIndexEndpoint(indexEndpointName);
